@@ -1,0 +1,29 @@
+
+name: Build FLOWSTATE VST3
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -A x64
+
+      - name: Build VST3
+        run: cmake --build build --config Release --target FLOWSTATE_VST3
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: FLOWSTATE-VST3-Windows-x64
+          path: build/FLOWSTATE_artefacts/Release/VST3/FLOWSTATE.vst3
+          if-no-files-found: error
